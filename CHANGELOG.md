@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- The RX-V1800 is listed as tested, based on a user report with 0.4.2 (startup state and
+  the controls the user tried). The maintainers have not tested it themselves.
+
 ## [0.4.2] - 2026-11-27
 
 ### Fixed

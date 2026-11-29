@@ -100,6 +100,10 @@ honestly:
   for the controls listed in
   [Supported Receivers](docs/supported_models.md#rx-v1900). Regional variants
   (U/C/J) are untested.
+- The RX-Vx800 profile was reported working on one RX-V1800 (EU) unit by a user
+  running 0.4.2, including the startup state. The maintainers have not tested it
+  themselves, and the XM and NET/USB inputs that the EU model lacks are still
+  listed.
 - Extended setup controls (bass, treble, speaker distances, dimmer) are
   implemented for RX-Vx600-style devices. The x700 and x800 profile maps need
   broader hardware validation.
