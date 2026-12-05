@@ -31,6 +31,7 @@ CONF_COMMAND_SPACING = "command_spacing"
 CONF_POWER_ON_DELAY = "power_on_delay"
 CONF_RECEIVER_PROFILE = "receiver_profile"
 CONF_INPUTS = "inputs"
+CONF_EXCLUDE_INPUTS = "exclude_inputs"
 CONF_VOLUME = "volume"
 CONF_VOLUME_MIN = "min"
 CONF_VOLUME_MAX = "max"
@@ -146,6 +147,7 @@ CONFIG_SCHEMA = (
                 cv.Range(min=cv.TimePeriod(seconds=1), max=cv.TimePeriod(days=7)),
             ),
             cv.Optional(CONF_ALLOW_RAW_COMMANDS, default=False): cv.boolean,
+            cv.Optional(CONF_EXCLUDE_INPUTS): cv.ensure_list(cv.string_strict),
             cv.Optional(CONF_INPUTS, default={}): cv.Schema(
                 {cv.string_strict: cv.string_strict}
             ),
@@ -201,6 +203,8 @@ async def to_code(config):
         )
     )
 
+    for key in config.get(CONF_EXCLUDE_INPUTS, []):
+        cg.add(var.exclude_input(key))
     for key, label in config[CONF_INPUTS].items():
         cg.add(var.add_input_mapping(key, label))
 

@@ -101,7 +101,6 @@ void YamahaSerialComponent::process_command_queue_() {
         in_flight.early_retry_at_ms = 0U;
         if (this->send_command_(in_flight.command)) {
           in_flight.sent_at_ms = now;
-          in_flight.responses_at_send = this->responses_received_;
           this->last_tx_ms_ = now;
         }
         return;
@@ -116,7 +115,7 @@ void YamahaSerialComponent::process_command_queue_() {
         return;
       }
       this->set_last_error_(YAMAHA_SERIAL_PSTR("Timeout waiting for response to '%s'"), in_flight.command.tag);
-      const bool no_activity = in_flight.responses_at_send == this->responses_received_;
+      const bool no_activity = in_flight.responses_at_first_send == this->responses_received_;
       this->in_flight_.reset();
       if (no_activity)
         this->mark_unavailable_();
@@ -145,7 +144,7 @@ void YamahaSerialComponent::process_command_queue_() {
   in_flight.command = std::move(command);
   in_flight.sent_at_ms = now;
   in_flight.attempts = 1;
-  in_flight.responses_at_send = this->responses_received_;
+  in_flight.responses_at_first_send = this->responses_received_;
   this->in_flight_ = std::move(in_flight);
 }
 
@@ -193,7 +192,7 @@ void YamahaSerialComponent::handle_wake_byte_(uint32_t now) {
     return;
   auto &in_flight = this->in_flight_.value();
   if (!in_flight.command.power_on || in_flight.attempts != 1 || in_flight.command.retries_left == 0 ||
-      in_flight.responses_at_send != this->responses_received_ || in_flight.early_retry_at_ms != 0U)
+      in_flight.responses_at_first_send != this->responses_received_ || in_flight.early_retry_at_ms != 0U)
     return;
   in_flight.early_retry_at_ms = now + WAKE_RETRY_MS;
   if (in_flight.early_retry_at_ms == 0U)

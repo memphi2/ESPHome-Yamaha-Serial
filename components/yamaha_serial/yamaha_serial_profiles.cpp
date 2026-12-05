@@ -521,6 +521,13 @@ void YamahaSerialComponent::apply_profile_(const std::string &profile_id) {
   } else {
     this->apply_profile_rx_vx500_extended_();
   }
+  // Keep the report IDs so a physical input change can still be decoded.
+  for (auto &input : this->inputs_) {
+    if (std::find(this->excluded_inputs_.begin(), this->excluded_inputs_.end(), input.key) != this->excluded_inputs_.end()) {
+      input.main_command.clear();
+      input.zone2_command.clear();
+    }
+  }
   this->active_profile_ = profile_id;
 }
 

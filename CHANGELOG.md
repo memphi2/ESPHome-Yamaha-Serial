@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- `exclude_inputs` hides selected profile inputs from the main and Zone 2 source lists.
+
+### Fixed
+- Valid receiver activity during an earlier command attempt now keeps the receiver
+  available if the final retry times out. The unanswered command still records a timeout.
+
 ### Changed
 - The RX-V1800 is listed as tested, based on a user report with 0.4.2 (startup state and
   the controls the user tried). The maintainers have not tested it themselves.
