@@ -4,10 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-05
+
 ### Added
 - `exclude_inputs` hides selected profile inputs from the main and Zone 2 source lists.
 
 ### Fixed
+- Refresh select metadata for authenticated ESPHome API clients, including on ESPHome 2026.12 beta.
 - Valid receiver activity during an earlier command attempt now keeps the receiver
   available if the final retry times out. The unanswered command still records a timeout.
 
