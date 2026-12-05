@@ -22,9 +22,11 @@ with the remote or on the front panel show up in Home Assistant.
 
 ## Status
 
-- LTS maintenance baseline **11.2026** (`0.4.2`); see
+- LTS maintenance baseline **11.2026** (`0.4.3`); see
   [SUPPORT.md](SUPPORT.md).
 - **Reference receiver: RX-V1600.** All [examples](examples) are written for it.
+- **RX-V1800 (EU)** is supported. A user confirmed startup state on hardware,
+  including input, decoder mode and extended surround. See the [model notes](docs/supported_models.md#rx-vx700-and-rx-vx800).
 - Profiles exist for the RX-Vx500, RX-Vx600, RX-Vx700 and RX-Vx800 families and
   the RX-V1900. Hardware validation is partial; see
   [Supported Receivers](docs/supported_models.md).
@@ -63,7 +65,7 @@ external_components:
 ```
 
 Pin a release tag for reproducible builds, for example
-`github://memphi2/ESPHome-Yamaha-Serial@v0.4.2`.
+`github://memphi2/ESPHome-Yamaha-Serial@v0.4.3`.
 
 If nothing happens, start with [Troubleshooting](docs/troubleshooting.md).
 

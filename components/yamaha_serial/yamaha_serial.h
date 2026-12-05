@@ -169,6 +169,7 @@ class YamahaSerialComponent : public PollingComponent, public uart::UARTDevice {
   void set_diagnostics_interval(uint32_t interval_ms) { this->diagnostics_interval_ms_ = interval_ms; }
   void set_allow_raw_commands(bool allow) { this->allow_raw_commands_ = allow; }
   void set_volume_config(float min_db, float max_db, float step_db);
+  void exclude_input(const std::string &key) { this->excluded_inputs_.push_back(normalize_token_(key)); }
   void add_input_mapping(const std::string &key, const std::string &label);
 
   void set_power_switch(YamahaSwitch *obj) { this->power_switch_ = obj; }
@@ -402,7 +403,7 @@ class YamahaSerialComponent : public PollingComponent, public uart::UARTDevice {
     QueuedCommand command;
     uint32_t sent_at_ms{0};
     uint8_t attempts{1};
-    uint32_t responses_at_send{0};
+    uint32_t responses_at_first_send{0};
     // Nonzero: retry at this time instead of waiting for the full timeout (see WAKE_RETRY_MS).
     uint32_t early_retry_at_ms{0};
   };
@@ -558,6 +559,7 @@ class YamahaSerialComponent : public PollingComponent, public uart::UARTDevice {
 
   std::vector<InputMapping> inputs_{};
   std::vector<InputOverride> input_overrides_{};
+  std::vector<std::string> excluded_inputs_{};
 
   std::vector<ProgramMapping> programs_{};
 

@@ -2,6 +2,12 @@
 
 ## Migration
 
+### Upgrading to 0.4.3
+
+Pin the external component to `@v0.4.3`. On an EU RX-V1800, add
+`exclude_inputs: [xm, net_usb]` under `yamaha_serial:` to hide the two absent
+inputs from the main and Zone 2 selectors. Existing YAML works as before.
+
 ### Upgrading to 0.4.2
 
 Configurations from `v0.4.1` keep working; change the `external_components`

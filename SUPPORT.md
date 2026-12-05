@@ -3,10 +3,10 @@
 ## Supported Release Line
 
 - LTS maintenance baseline: **11.2026**, reviewed on **2026-11-22**.
-- `0.4.x`: active maintenance line; `0.4.2` is the current release.
-- `0.3.x`: superseded; update to `0.4.2`, which keeps `0.3.x` configurations
+- `0.4.x`: active maintenance line; `0.4.3` is the current release.
+- `0.3.x`: superseded; update to `0.4.3`, which keeps `0.3.x` configurations
   working.
-- `0.2.x`: superseded; update to `0.4.2`, which keeps `0.2.4` configurations
+- `0.2.x`: superseded; update to `0.4.3`, which keeps `0.2.4` configurations
   working.
 - `0.1.x`: superseded; update to the current maintenance release.
 
@@ -100,6 +100,10 @@ honestly:
   for the controls listed in
   [Supported Receivers](docs/supported_models.md#rx-v1900). Regional variants
   (U/C/J) are untested.
+- The RX-Vx800 profile was reported working on one RX-V1800 (EU) unit by a user
+  running 0.4.2, including the startup state. The maintainers have not tested it
+  themselves. Owners can hide the XM and NET/USB inputs absent from the EU
+  model with `exclude_inputs: [xm, net_usb]`.
 - Extended setup controls (bass, treble, speaker distances, dimmer) are
   implemented for RX-Vx600-style devices. The x700 and x800 profile maps need
   broader hardware validation.

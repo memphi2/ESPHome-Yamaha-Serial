@@ -435,7 +435,7 @@ input map:
   |---|---|---|
   | RX-Vx500 | x500 | RX-V1500 and RX-V2500 manuals |
   | RX-Vx600 | x600 | Checked on an RX-V1600; no CONFIG table in the manual |
-  | RX-Vx700, RX-Vx800 | x700 | RX-Vx700 and RX-Vx800 manuals, same table; not yet confirmed on hardware |
+  | RX-Vx700, RX-Vx800 | x700 | RX-Vx700 and RX-Vx800 manuals, same table; confirmed on one RX-V1800 (user report), not yet on an RX-V1700 |
   | RX-V1900 | x700, without the x700-only fields | Checked on an RX-V1900 |
 
   The x500 manual differs from the others: power is `0`/`1` for the main room only, the input is

@@ -14,7 +14,7 @@ family.
 | RX-V1500 | expected | `rx_vx500_extended` | `rx_vx500` | x500 input/program map; MD/TAPE main input uses `07AC9`. See [RX-Vx500](#rx-v1500-and-rx-v2500-rx-vx500). |
 | RX-V1600 | expected | `rx_vx600_extended` | `rx_vx600` | Reference receiver for the examples. MD/TAPE main input uses `07A18`; DC4 setup controls and DC2 startup decode in the extended profile. |
 | RX-V1700 | expected | `rx_vx700_extended` | `rx_vx700` | x700 input/program map. See [RX-Vx700 and RX-Vx800](#rx-vx700-and-rx-vx800). |
-| RX-V1800 | expected | `rx_vx800_extended` | `rx_vx800` | x800 input/program map; no night mode. |
+| RX-V1800 | tested | `rx_vx800_extended` | `rx_vx800` | x800 input/program map; no night mode. Reported working on one EU unit with 0.4.2, including the startup state (user report, not a maintainer test). The EU model has no XM or NET/USB input; set `exclude_inputs: [xm, net_usb]` under `yamaha_serial` to hide both. |
 | RX-V1900 | tested | `rx_v1900_extended` | `rx_v1900` | Tested on one G/E (UK/Europe) unit. See [RX-V1900](#rx-v1900). |
 | RX-V2500 | expected | `rx_vx500_extended` | `rx_vx500` | As RX-V1500; Pure Direct uses the RX-V2500 `07E82`/`07E83` pair. |
 | RX-V2600 | expected | `rx_vx600_extended` | `rx_vx600` | As RX-V1600. |
@@ -24,7 +24,8 @@ family.
 
 Status:
 
-- `tested`: verified with real hardware using this component.
+- `tested`: verified with real hardware using this component, by the maintainers
+  or in a user report that the notes column names.
 - `expected`: the command mapping follows the receiver family's RS-232
   protocol, but needs device validation.
 - `unknown`: no validation yet.
@@ -225,8 +226,8 @@ API, and add an action or API service; see
 
 ### RX-Vx700 and RX-Vx800
 
-The RX-V1700, RX-V2700, RX-V1800 and RX-V3800 are not validated on hardware
-yet. Start from [`examples/yamaha_rx_v_basic.yaml`](../examples/yamaha_rx_v_basic.yaml),
+The RX-V1800 was reported working on one EU unit (see the table above). The
+RX-V1700, RX-V2700 and RX-V3800 are not validated on hardware yet. Start from [`examples/yamaha_rx_v_basic.yaml`](../examples/yamaha_rx_v_basic.yaml),
 set `model:` to your receiver and keep `receiver_profile: auto`. Remove the
 `inputs:` block: it uses RX-V1600 keys such as `dtv_ld` and `vaux`, which the
 x700 and x800 profiles name differently, and the profiles already carry their
@@ -237,8 +238,8 @@ own labels. Then add the entities you need from
 At startup these profiles read the receiver's configuration reply as the
 RX-Vx700 and RX-Vx800 manuals specify, so power, input, mute, volume, program,
 decoder mode, Zone 2 and the tuner show their state without a change on the
-receiver. This follows the manual and has not been confirmed on an RX-V1700,
-RX-V2700, RX-V1800 or RX-V3800 yet.
+receiver. This follows the manual. It was confirmed on one RX-V1800, but not yet on
+an RX-V1700, RX-V2700 or RX-V3800.
 
 Zone3, XM, NET/USB/iPod operation, trigger outputs, memory save and DSP
 parameter editing are not entities; they stay available through

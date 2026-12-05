@@ -139,8 +139,10 @@ If it stays unavailable:
 Note:
 - when unavailable/offline, the component only sends a lightweight ready probe and waits for a receiver response before startup sync resumes.
 - with `poll_interval: never`, silence alone does not mark the receiver offline.
-  An acknowledged command that exhausts retries with no receiver activity marks
-  the protocol unavailable; the next valid report restores it and starts sync.
+  A command that expects a reply can time out even while other valid reports
+  arrive. The receiver stays available if any valid frame arrived since the
+  first attempt. If all attempts pass in silence, the next valid report
+  restores availability and starts sync.
   Startup readiness probes resume while unavailable. A quiet unplugged receiver
   cannot be detected immediately without sending a request; use Refresh to check.
 

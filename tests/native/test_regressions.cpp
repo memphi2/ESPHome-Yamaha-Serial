@@ -100,6 +100,55 @@ void test_regressions() {
   active.process_command_queue_();
   assert(active.timeouts_ == 1 && active.available_);
 
+  // A partial input-name response never acknowledges the poll. Only complete
+  // frames received since the first attempt count as evidence of availability.
+  for (bool activity : {false, true}) {
+    Receiver r;
+    r.set_receiver_profile("rx_vx800_extended");
+    ready(r);
+    r.set_max_retries(2);
+    r.feed(status("00210A"));  // Known input before the poll.
+    r.queue_simple_command_(FrameType::STX, "22003", "poll_input_name_text");
+    r.process_command_queue_();
+    if (activity)
+      r.feed(status("00210A"));
+    for (unsigned attempt = 1; attempt <= 3; ++attempt) {
+      assert(r.in_flight_ && r.in_flight_->attempts == attempt);
+      r.feed(std::string(1, '\x11') + "03   DVR   ");  // Capture from issue #23, missing ETX.
+      test_now += 2000;
+      r.loop();
+    }
+    assert(!r.in_flight_ && r.timeouts_ == 1 && r.parse_errors_ == 3);
+    assert(r.receiver_reported_ == activity && r.available_ == activity);
+    assert(r.input_label_ == "DVR");
+    assert(r.last_error_.find("poll_input_name_text") != std::string::npos);
+  }
+
+  for (bool exclude : {false, true}) {
+    Receiver r;
+    YamahaSelect main_input, zone2_input;
+    r.set_input_source_select(&main_input);
+    r.set_zone2_input_source_select(&zone2_input);
+    if (exclude) {
+      r.exclude_input("xm");
+      r.exclude_input("net_usb");
+    }
+    ready(r);
+    r.handle_detected_model_("RX-V1800");
+    assert(r.active_profile_ == "rx_vx800_extended");
+    r.add_input_mapping("xm", "Satellite");
+    for (auto *selector : {&main_input, &zone2_input}) {
+      assert(selector->has_option("Satellite") == !exclude);
+      assert(selector->has_option("NET/USB") == !exclude);
+      assert(selector->has_option("DVR"));
+    }
+    r.feed(status("00210E"));  // Preserve decoding of physical receiver changes.
+    assert(r.input_label_ == "Satellite");
+    r.command_input("xm", false);
+    r.command_input("net_usb", true);
+    assert(r.queue_.empty() == exclude);
+  }
+
   Receiver aliases;
   ready(aliases);
   aliases.set_allow_raw_commands(true);

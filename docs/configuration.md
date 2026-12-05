@@ -53,6 +53,7 @@ bit. See [Wiring](wiring.md) for the pins.
 | `model` | `RX-Vx500` | Your receiver model. With `receiver_profile: auto` it selects the starting profile; it also appears in diagnostics. |
 | `receiver_profile` | `auto` | `auto`, or one of `rx_vx500`, `rx_vx500_extended`, `rx_vx600`, `rx_vx600_extended`, `rx_vx700`, `rx_vx700_extended`, `rx_vx800`, `rx_vx800_extended`, `rx_v1900`, `rx_v1900_extended`. `auto` switches to the matching extended profile when the receiver reports its model. See [Choosing a Profile](supported_models.md#choosing-a-profile). |
 | `poll_interval` | `never` | Periodic status refresh, as a time or `never`/`off`. With `never`, the component syncs at startup and then follows the receiver's own reports. |
+| `exclude_inputs` | `[]` | Profile input keys to hide from the main and Zone 2 selectors. Use the original key even if you rename its label under `inputs`. |
 | `command_timeout` | `1500ms` | How long to wait for a reply to a command. |
 | `max_retries` | `2` | Retries for reads and for setters that are safe to repeat. Relative, toggle and unknown writes are never retried. |
 | `command_spacing` | `100ms` | Minimum gap between two commands. |

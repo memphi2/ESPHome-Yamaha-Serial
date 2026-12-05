@@ -140,7 +140,7 @@ void YamahaSerialComponent::refresh_api_metadata_() {
   // Select lists are discovery metadata, not state. Reconnect once after a
   // changed profile so HA re-discovers them without restarting the ESP.
   for (const auto &client : api::global_api_server->active_clients()) {
-    if (!client->is_connection_setup())
+    if (!client->is_authenticated())
       continue;
     if (!client->send_message(api::DisconnectRequest{}))
       client->on_fatal_error();

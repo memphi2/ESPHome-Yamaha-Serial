@@ -93,7 +93,7 @@ struct TestClient {
   unsigned requests{};
   bool send_ok{true};
   bool failed{};
-  bool is_connection_setup() const { return true; }
+  bool is_authenticated() const { return true; }
   bool send_message(DisconnectRequest) { ++requests; return send_ok; }
   void on_fatal_error() { failed = true; }
 };
